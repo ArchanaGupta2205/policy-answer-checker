@@ -1,0 +1,12 @@
+{
+  "name": "policy-answer-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Check answer claims against a policy document with Gemini.",
+  "scripts": {
+    "test": "node --test",
+    "examples": "node src/cli.js --examples"
+  },
+  "engines": { "node": ">=18" }
+}

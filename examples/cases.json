@@ -1,0 +1,14 @@
+[
+  {
+    "name": "supported",
+    "answer": "You can return an unused item in its original packaging within 30 days of delivery. You pay return shipping unless it arrived damaged or defective."
+  },
+  {
+    "name": "unsupported",
+    "answer": "You can return any item within 60 days, even if it has been used. We will also give you a prepaid shipping label."
+  },
+  {
+    "name": "mixed",
+    "answer": "Unused items in original packaging can be returned within 30 days. Refunds go to the original payment method. Your refund is guaranteed within 24 hours, and sale items may be returned for store credit."
+  }
+]
