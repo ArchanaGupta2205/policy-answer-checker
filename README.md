@@ -1,24 +1,35 @@
 # Policy answer checker
 
-A small Node.js CLI that breaks an answer into sentences, asks Gemini to assess each one against a reference policy, and prints JSON verdicts with explanations and short evidence quotes. It uses the Gemini REST API and Node's built-in `fetch`; no package install is required.
+This command line program checks an AI answer against a policy document. It sends each sentence to Gemini and prints whether the policy supports it.
 
-## Run
+## How the code works
 
-Use Node.js 18 or newer. Set a Gemini API key, then pass paths to two UTF-8 text files:
+1. `src/cli.js` reads the policy and answer files.
+2. `src/checker.js` splits the answer into sentences.
+3. The checker sends each sentence and the policy to Gemini.
+4. Gemini returns a verdict, a short reason, and a policy quote. The CLI prints these as JSON.
+
+## Run it
+
+You need Node.js 18 or newer and a Gemini API key. In PowerShell, run:
 
 ```powershell
 $env:GEMINI_API_KEY = "your-key"
-node src/cli.js --reference policy.txt --answer answer.txt
+node src/cli.js --reference examples/policy.txt --answer your-answer.txt
 ```
 
-The CLI intentionally reads credentials from environment variables and does not load `.env`. `GEMINI_MODEL` can override the default model.
-
-Try three sample answers with `npm run examples` (requires a key). Run offline tests with `npm test`.
+To try the three sample answers, run `npm run examples`. This also needs a Gemini API key. To run the tests without an API key, run `npm test`.
 
 ## Verdicts
 
-Each answer sentence receives one of `supported`, `partial`, `unsupported`, `contradicted`, or `off_topic`, with a short rationale and evidence excerpt. Overall is `supported` when every relevant claim is supported, `unsupported` when all relevant claims are unsupported or contradicted, and `mixed` otherwise. This is a plain JavaScript result state; LangGraph is unnecessary for this single model call per claim.
+- `supported`: the policy backs the whole sentence.
+- `partial`: the policy backs only part of it.
+- `unsupported`: the policy does not say.
+- `contradicted`: the policy says the opposite.
+- `off_topic`: it is not a relevant policy claim.
 
-## Limits
+The overall result is `supported`, `unsupported`, or `mixed`.
 
-Sentence splitting is deliberately simple and can split abbreviations or miss multiple claims in one long sentence. Gemini can miss implications, invent evidence, or misread a policy; treat this as triage, not a guarantee. A useful next change would be testing on a reviewed set of real policy and answer pairs and measuring false-supported results before relying on it in customer workflows.
+## What can go wrong
+
+Sentence splitting is simple, so one sentence containing several claims may be judged as a single claim. Gemini can also misunderstand the policy. I would next check the tool against a set of answers reviewed by a human and measure when it incorrectly says something is supported.
